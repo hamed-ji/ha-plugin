@@ -1,0 +1,29 @@
+# Snippets to add to your Home Assistant configuration.yaml.
+
+# 1) Themes — loads every file in <config>/themes/ (subfolders included).
+frontend:
+  themes: !include_dir_merge_named themes
+
+# 2) Card resource
+#    Copy dist/ha-plugin.js to <config>/www/ha-plugin.js, then either:
+#
+#    a) UI (storage-mode dashboards, the default):
+#       Settings → Dashboards → ⋮ → Resources → Add resource
+#       URL: /local/ha-plugin.js   Type: JavaScript module
+#
+#    b) YAML-mode dashboards only:
+# lovelace:
+#   mode: yaml
+#   resources:
+#     - url: /local/ha-plugin.js
+#       type: module
+#
+#    Tip: append ?v=0.1.0 to the URL and bump it after each build to bust the browser cache.
+
+# 3) Example card config (paste into a dashboard card's YAML editor):
+#
+# type: custom:example-card
+# entity: sensor.living_room_temperature
+# name: Living room
+# icon: mdi:thermometer
+# show_state: true
