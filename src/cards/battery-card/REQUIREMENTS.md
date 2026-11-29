@@ -88,7 +88,7 @@ Reference designs (both show 50% charge, discharging at 50% of max power):
 - `ui-design/battery_soc50_discharge50_light.jpeg` — light theme
 - `ui-design/battery_soc50_discharge50.jpeg` — dark theme
 
-The mockups do not show the title, percentage or power label; their placement is defined below. There is no charging mockup: the charging layout is the mirror image of discharging (fill to the right of centre, in green).
+The images are screenshots of the implemented card with Home Assistant's default light and dark themes (name `Home Battery`, `max_power: 5000`, 2.5 kW discharge). There is no charging mockup: the charging layout is the mirror image of discharging (fill to the right of centre, in green).
 
 - **Layout** (top to bottom):
   1. **Title row:** the name. Hidden when `show_name` is `false`.
