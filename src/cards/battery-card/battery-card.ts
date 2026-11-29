@@ -33,6 +33,11 @@ import {
 } from './logic';
 import './battery-card-editor';
 
+/** Padding on `.content` (px, each side) that keeps glows from being clipped. */
+const CONTENT_INSET = 6;
+
+const CHIP_TEXT = { charging: 'Charging', discharging: 'Discharging', idle: 'Idle' } as const;
+
 /** Everything the template needs, derived from config + hass. */
 interface View {
   name: string;
@@ -164,8 +169,9 @@ export class BatteryCard extends LitElement {
     if (!content) {
       return;
     }
-    const width = content.clientWidth;
-    const height = this.layout === 'grid' ? content.clientHeight : Infinity;
+    const width = Math.max(0, content.clientWidth - 2 * CONTENT_INSET);
+    const height =
+      this.layout === 'grid' ? Math.max(0, content.clientHeight - 2 * CONTENT_INSET) : Infinity;
     const warnings = this.renderRoot.querySelector<HTMLElement>('.warnings');
     const warningsHeight = warnings ? warnings.offsetHeight : 0;
     if (width !== this._width) this._width = width;
@@ -275,6 +281,11 @@ export class BatteryCard extends LitElement {
     });
 
     const powerAria = powerAriaText(view.power, view.nl);
+    const band =
+      view.reading.status === 'ok'
+        ? levelBand(view.reading.level, config.low_threshold, config.high_threshold)
+        : undefined;
+    const glow = band ? `--bc-glow: var(--bc-${band});` : '';
     const ariaLabel = [view.name, view.levelText, ...(view.showBar ? [powerAria] : [])].join(', ');
 
     return html`
@@ -283,11 +294,12 @@ export class BatteryCard extends LitElement {
         role=${ifDefined(view.interactive ? 'button' : undefined)}
         tabindex=${ifDefined(view.interactive ? '0' : undefined)}
         aria-label=${ariaLabel}
+        style=${glow}
         @click=${this._handleTap}
         @keydown=${this._handleKeyDown}
       >
         <div class="content">
-          ${layout.showTitle ? html`<div class="title">${view.name}</div>` : nothing}
+          ${layout.showTitle ? this._renderTitle(view) : nothing}
           ${this._renderGroup(view, layout, powerAria)}
           ${
             view.warnings.length
@@ -307,6 +319,17 @@ export class BatteryCard extends LitElement {
         </div>
       </ha-card>
     `;
+  }
+
+  private _renderTitle(view: View): TemplateResult {
+    const { power } = view;
+    const chip =
+      view.showBar && power.status === 'ok'
+        ? html`<span class="chip flow-${power.direction}" aria-hidden="true">
+            <span class="dot"></span>${CHIP_TEXT[power.direction]}
+          </span>`
+        : nothing;
+    return html`<div class="title"><span class="name">${view.name}</span>${chip}</div>`;
   }
 
   private _renderGroup(view: View, layout: LayoutResult, powerAria: string): TemplateResult {
@@ -339,7 +362,7 @@ export class BatteryCard extends LitElement {
       <div
         class="group ${layout.narrow ? 'narrow' : ''} ${
           reading.status !== 'ok' ? 'unavailable' : ''
-        }"
+        } ${band ? `level-${band}` : ''} flow-${direction}"
         style="grid-template-columns: ${columns};"
       >
         <div
