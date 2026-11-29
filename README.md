@@ -7,6 +7,7 @@ Custom dashboard cards and themes for [Home Assistant](https://www.home-assistan
 | Type  | Name            | Description                                   |
 | ----- | --------------- | --------------------------------------------- |
 | Card  | `example-card`  | Shows an entity's icon, name and state        |
+| Card  | `battery-card`  | Battery level with charging / discharging power |
 | Theme | `example-theme` | Light/dark theme with rounded, soft cards     |
 
 ## Development
@@ -18,6 +19,7 @@ npm install
 npm run watch   # rebuilds dist/ha-plugin.js on every change
 npm run build   # production (minified) build
 npm run lint
+npm test        # unit tests (Vitest)
 ```
 
 To test against a real Home Assistant instance, copy (or symlink) `dist/ha-plugin.js`
@@ -56,6 +58,46 @@ name: Living room      # optional
 icon: mdi:thermometer  # optional
 show_state: true       # optional, default true
 ```
+
+### battery-card
+
+Shows a battery's level as a solid fill coloured by band (low / medium / high), and
+optionally its charging / discharging power as a bidirectional bar under the battery
+(charging fills right of centre in green, discharging left in red).
+
+Requires Home Assistant **2024.11** or newer.
+
+Minimal:
+
+```yaml
+type: custom:battery-card
+entity: sensor.phone_battery
+```
+
+Full:
+
+```yaml
+type: custom:battery-card
+entity: sensor.home_battery_level
+charging_entity: sensor.home_battery_charge_power       # optional, W or kW
+discharging_entity: sensor.home_battery_discharge_power # optional, W or kW
+max_power: 5000          # watts; required when a power entity is set
+name: Home Battery       # optional, defaults to the entity's friendly name
+show_name: true          # optional, default true
+show_percentage: true    # optional, default true
+low_threshold: 20        # optional, 0–50, level below this is low
+high_threshold: 50       # optional, 50–100, level at or above this is high
+tap_action:              # optional, default more-info
+  action: more-info
+```
+
+Notes:
+
+- The battery level is assumed to be a 0–100 percentage; its unit is not checked.
+  Values outside 0–100 are clamped.
+- Power is read from two separate sensors (one for charging, one for discharging),
+  each in `W`, `kW` or without a unit (treated as `W`). Other units show a warning.
+- `max_power` sets the full half-width of the bar, for both directions.
 
 ## Adding a new card
 

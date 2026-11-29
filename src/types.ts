@@ -1,4 +1,4 @@
-import type { HomeAssistant, LovelaceCardConfig } from 'custom-card-helpers';
+import type { ActionConfig, HomeAssistant, LovelaceCardConfig } from 'custom-card-helpers';
 
 /** A single entity's state object, as found in `hass.states`. */
 export type EntityState = HomeAssistant['states'][string];
@@ -18,6 +18,21 @@ export interface ExampleCardConfig extends LovelaceCardConfig {
   name?: string;
   icon?: string;
   show_state?: boolean;
+}
+
+export interface BatteryCardConfig extends LovelaceCardConfig {
+  type: string;
+  entity: string;
+  charging_entity?: string;
+  discharging_entity?: string;
+  /** Maximum charging / discharging power in watts. Required with a power entity. */
+  max_power?: number;
+  name?: string;
+  show_name?: boolean;
+  show_percentage?: boolean;
+  low_threshold?: number;
+  high_threshold?: number;
+  tap_action?: ActionConfig;
 }
 
 declare global {
