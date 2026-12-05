@@ -33,7 +33,7 @@ import { css } from 'lit';
  * --hap-flow-in             | success: energy/flow into the device (charging, import)
  * --hap-flow-out            | error: energy/flow out of the device (discharging, export)
  * --hap-flow-idle           | text-secondary
- * --hap-on / --hap-off      | primary / disabled
+ * --hap-on / --hap-off      | success / disabled
  * --hap-unavailable         | disabled
  * Effects
  * --hap-shadow-inset        | sunken track/well shadow
@@ -84,7 +84,7 @@ export const tokens = css`
     --hap-flow-in: var(--hap-success);
     --hap-flow-out: var(--hap-error);
     --hap-flow-idle: var(--hap-text-secondary);
-    --hap-on: var(--hap-primary);
+    --hap-on: var(--hap-success);
     --hap-off: var(--hap-disabled);
     --hap-unavailable: var(--hap-disabled);
 

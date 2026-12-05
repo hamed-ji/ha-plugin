@@ -1,9 +1,9 @@
-import { BATTERY_CARD_NAME, CARD_VERSION, EXAMPLE_CARD_NAME } from './const';
+import { BATTERY_CARD_NAME, CARD_VERSION, WASHING_MACHINE_CARD_NAME } from './const';
 import { registerCard } from './utils/helpers';
 
 // Import every card here so it ends up in the bundle.
-import './cards/example-card/example-card';
 import './cards/battery-card/battery-card';
+import './cards/washing-machine-card/washing-machine-card';
 
 console.info(
   `%c HA-PLUGIN %c v${CARD_VERSION} `,
@@ -12,15 +12,16 @@ console.info(
 );
 
 registerCard({
-  type: EXAMPLE_CARD_NAME,
-  name: 'Example Card',
-  description: 'Shows an entity with its icon, name and state.',
+  type: BATTERY_CARD_NAME,
+  name: 'Battery Card',
+  description: 'Shows a battery level with a colour band and its charging / discharging power.',
   preview: true,
 });
 
 registerCard({
-  type: BATTERY_CARD_NAME,
-  name: 'Battery Card',
-  description: 'Shows a battery level with a colour band and its charging / discharging power.',
+  type: WASHING_MACHINE_CARD_NAME,
+  name: 'Washing Machine Card',
+  description:
+    'Shows a washing machine with its on / off state, a spinning drum and the remaining time.',
   preview: true,
 });
