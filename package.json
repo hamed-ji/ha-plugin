@@ -8,9 +8,10 @@
   "scripts": {
     "build": "rollup -c",
     "watch": "rollup -c --watch",
-    "lint": "eslint src --ext .ts",
+    "lint": "eslint src --ext .ts && npm run lint:styles",
     "format": "prettier --write \"src/**/*.ts\" \"themes/**/*.yaml\"",
-    "test": "vitest run"
+    "test": "vitest run",
+    "lint:styles": "node scripts/check-style-tokens.mjs"
   },
   "dependencies": {
     "custom-card-helpers": "^1.9.0",

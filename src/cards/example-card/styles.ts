@@ -6,10 +6,6 @@ export const exampleCardStyles = css`
     padding: 16px;
   }
 
-  ha-card:focus-visible {
-    outline: 2px solid var(--primary-color);
-  }
-
   .content {
     display: flex;
     align-items: center;
@@ -18,7 +14,7 @@ export const exampleCardStyles = css`
 
   ha-state-icon {
     --mdc-icon-size: 32px;
-    color: var(--state-icon-color, var(--primary-color));
+    color: var(--hap-state-icon);
   }
 
   .info {
@@ -36,6 +32,6 @@ export const exampleCardStyles = css`
 
   .state {
     font-size: 1.4em;
-    color: var(--primary-text-color);
+    color: var(--hap-text);
   }
 `;
