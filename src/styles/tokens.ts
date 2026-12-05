@@ -35,6 +35,10 @@ import { css } from 'lit';
  * --hap-flow-idle           | text-secondary
  * --hap-on / --hap-off      | success / disabled
  * --hap-unavailable         | disabled
+ * Illustration accents (decoration only, never for states)
+ * --hap-decor-1             | --blue-color (#2196f3)
+ * --hap-decor-2             | --red-color (#f44336)
+ * --hap-decor-3             | --amber-color (#ffc107)
  * Effects
  * --hap-shadow-inset        | sunken track/well shadow
  * --hap-highlight           | translucent white for gloss/sheen
@@ -87,6 +91,11 @@ export const tokens = css`
     --hap-on: var(--hap-success);
     --hap-off: var(--hap-disabled);
     --hap-unavailable: var(--hap-disabled);
+
+    /* Illustration accents */
+    --hap-decor-1: var(--blue-color, #2196f3);
+    --hap-decor-2: var(--red-color, #f44336);
+    --hap-decor-3: var(--amber-color, #ffc107);
 
     /* Effects */
     --hap-shadow-inset: inset 0 1px 3px rgba(0, 0, 0, 0.25);

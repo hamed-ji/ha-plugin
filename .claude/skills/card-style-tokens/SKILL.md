@@ -28,6 +28,7 @@ Read `src/styles/tokens.ts` before choosing any colour, radius, font size or dur
    - value bands low / medium / high / no reading → `--hap-level-low|medium|high|none`
    - flow into the device (charging, import) / out (discharging, export) / idle → `--hap-flow-in|out|idle`
    - on / off → `--hap-on|off`; unavailable or unknown → `--hap-unavailable`
+   - colourful details in illustrations that carry no meaning (e.g. laundry) → `--hap-decor-1|2|3`
    - body text / secondary text / tracks and wells / focus ring → `--hap-text`, `--hap-text-secondary`, `--hap-track`, `--hap-focus-ring`
    - Use `--hap-success|warning|error|info` directly only for real status messages, not card states.
    If no semantic token fits, add one (`add-token`) rather than reusing a status colour with a different meaning.

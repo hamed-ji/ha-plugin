@@ -231,53 +231,186 @@ export class WashingMachineCard extends LitElement {
     `;
   }
 
-  /** Inline SVG of the machine (160 × 180). The drum group rotates around the door centre. */
+  /**
+   * Inline SVG of the machine (160 × 180), drawn only with tokens. The drum
+   * group (glass, drum and laundry) rotates around the door centre (80, 99);
+   * the water, glass reflections and door frame stay still on top of it.
+   */
   private _renderMachine(loaded: boolean, rotating: boolean): TemplateResult {
     return html`
       <svg viewBox="0 0 160 180" aria-hidden="true" focusable="false">
-        <rect class="wm-shadow" x="14" y="168" width="132" height="8" rx="4"></rect>
-        <rect class="wm-body" x="6" y="4" width="148" height="166" rx="12"></rect>
-        <rect class="wm-panel" x="6" y="4" width="148" height="40" rx="12"></rect>
-        <rect class="wm-body" x="6" y="30" width="148" height="14"></rect>
-        <line class="wm-seam" x1="6" y1="44" x2="154" y2="44"></line>
-        <line class="wm-seam" x1="62" y1="4" x2="62" y2="44"></line>
-        <line class="wm-seam" x1="6" y1="156" x2="154" y2="156"></line>
+        <defs>
+          <linearGradient id="wm-g-body" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" class="s-body-top"></stop>
+            <stop offset="1" class="s-body-bottom"></stop>
+          </linearGradient>
+          <linearGradient id="wm-g-side" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" class="s-sheen" style="stop-opacity: 0.7"></stop>
+            <stop offset="0.1" class="s-sheen" style="stop-opacity: 0"></stop>
+            <stop offset="0.85" class="s-shade" style="stop-opacity: 0"></stop>
+            <stop offset="1" class="s-shade" style="stop-opacity: 0.12"></stop>
+          </linearGradient>
+          <linearGradient id="wm-g-chrome" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" class="s-metal-light"></stop>
+            <stop offset="0.45" class="s-metal-mid"></stop>
+            <stop offset="0.6" class="s-metal-dark"></stop>
+            <stop offset="1" class="s-metal-light"></stop>
+          </linearGradient>
+          <linearGradient id="wm-g-chrome-rev" x1="1" y1="1" x2="0" y2="0">
+            <stop offset="0" class="s-metal-light"></stop>
+            <stop offset="0.5" class="s-metal-mid"></stop>
+            <stop offset="1" class="s-metal-dark"></stop>
+          </linearGradient>
+          <radialGradient id="wm-g-glass" cx="0.45" cy="0.4" r="0.6">
+            <stop offset="0" class="s-glass-centre"></stop>
+            <stop offset="1" class="s-glass-edge"></stop>
+          </radialGradient>
+          <pattern id="wm-holes" width="4.5" height="4.5" patternUnits="userSpaceOnUse">
+            <circle class="wm-hole" cx="2.25" cy="2.25" r="0.65"></circle>
+          </pattern>
+          <clipPath id="wm-clip-glass">
+            <circle cx="80" cy="99" r="35"></circle>
+          </clipPath>
+        </defs>
 
-        <rect class="wm-drawer" x="16" y="14" width="38" height="18" rx="4"></rect>
-        <rect class="wm-drawer-handle" x="21" y="18" width="28" height="5" rx="2.5"></rect>
-        <rect class="wm-display" x="70" y="14" width="42" height="18" rx="3"></rect>
-        <circle class="wm-display-dot" cx="106" cy="19" r="1.5"></circle>
-        <circle class="wm-knob-ring" cx="134" cy="24" r="11"></circle>
-        <circle class="wm-knob" cx="134" cy="24" r="8"></circle>
-        <line class="wm-knob-mark" x1="134" y1="18" x2="134" y2="22"></line>
-        <circle class="wm-led" cx="148" cy="11" r="2"></circle>
+        <ellipse class="wm-floor" cx="80" cy="173" rx="66" ry="4"></ellipse>
+        <rect class="wm-foot" x="20" y="164" width="16" height="7" rx="2"></rect>
+        <rect class="wm-foot" x="124" y="164" width="16" height="7" rx="2"></rect>
 
-        <circle class="wm-door-ring" cx="80" cy="102" r="48"></circle>
-        <circle class="wm-door-inner" cx="80" cy="102" r="40"></circle>
+        <rect class="wm-body" x="8" y="4" width="144" height="164" rx="12"></rect>
+        <path
+          class="wm-panel"
+          d="M8 42 V16 a12 12 0 0 1 12 -12 h120 a12 12 0 0 1 12 12 V42 z"
+        ></path>
+        <rect class="wm-side" x="8" y="4" width="144" height="164" rx="12"></rect>
+        <rect class="wm-outline" x="8.5" y="4.5" width="143" height="163" rx="11.5"></rect>
+        <line class="wm-seam" x1="8.5" y1="42" x2="151.5" y2="42"></line>
+        <line class="wm-sheen-line" x1="8.5" y1="43" x2="151.5" y2="43"></line>
+        <line class="wm-seam" x1="8.5" y1="154" x2="151.5" y2="154"></line>
+        <line class="wm-sheen-line" x1="20" y1="5.5" x2="140" y2="5.5"></line>
+
+        <rect class="wm-drawer" x="16" y="12" width="40" height="22" rx="4"></rect>
+        <rect class="wm-drawer-grip" x="21" y="25" width="30" height="5" rx="2.5"></rect>
+        <line class="wm-sheen-line" x1="20" y1="13" x2="52" y2="13"></line>
+
+        <rect class="wm-display" x="64" y="12" width="46" height="22" rx="4"></rect>
+        <rect class="wm-display-glass" x="65" y="13" width="44" height="8" rx="3"></rect>
+        ${[70, 79, 88, 97].map(
+          (x) => svg`<circle class="wm-display-icon" cx=${x} cy="27" r="1.8"></circle>`,
+        )}
+        <circle class="wm-led" cx="104" cy="17" r="1.6"></circle>
+
+        ${Array.from(
+          { length: 12 },
+          (_, i) =>
+            svg`<line class="wm-tick" x1="134" y1="10.5" x2="134" y2="12.5" transform="rotate(${
+              i * 30
+            } 134 23)"></line>`,
+        )}
+        <circle class="wm-knob-shadow" cx="134" cy="24" r="9"></circle>
+        <circle class="wm-chrome" cx="134" cy="23" r="9"></circle>
+        <circle class="wm-chrome-rev" cx="134" cy="23" r="6.5"></circle>
+        <line class="wm-knob-mark" x1="134" y1="16.5" x2="134" y2="20"></line>
+
+        <circle class="wm-door-shadow" cx="80" cy="101" r="47"></circle>
+        <circle class="wm-chrome" cx="80" cy="99" r="46"></circle>
+        <circle class="wm-chrome-rev" cx="80" cy="99" r="40.5"></circle>
+        <circle class="wm-gasket" cx="80" cy="99" r="37.5"></circle>
+
         <g class="drum ${rotating ? 'rotating' : ''}">
-          <circle class="wm-glass" cx="80" cy="102" r="35"></circle>
-          <path class="wm-baffle" d="M80 69 l-5 9 h10 z"></path>
-          <path class="wm-baffle" d="M80 69 l-5 9 h10 z" transform="rotate(120 80 102)"></path>
-          <path class="wm-baffle" d="M80 69 l-5 9 h10 z" transform="rotate(240 80 102)"></path>
-          <circle class="wm-hub" cx="80" cy="102" r="7"></circle>
+          <circle class="wm-glass" cx="80" cy="99" r="35"></circle>
+          <circle class="wm-holes" cx="80" cy="99" r="33"></circle>
+          <circle class="wm-drum-back" cx="80" cy="99" r="13"></circle>
+          ${[0, 120, 240].map(
+            (deg) => svg`<path
+              class="wm-baffle"
+              d="M80 64.5 q-5 7 -4 11 q4 2 8 0 q1 -4 -4 -11 z"
+              transform="rotate(${deg} 80 99)"
+            ></path>`,
+          )}
           ${loaded ? this._renderLaundry() : nothing}
         </g>
-        <path class="wm-gloss" d="M56 86 a30 30 0 0 1 30 -18 l-2 6 a24 24 0 0 0 -22 14 z"></path>
-        <rect class="wm-door-handle" x="124" y="90" width="6" height="24" rx="3"></rect>
+
+        ${loaded ? this._renderWater() : nothing}
+        <path
+          class="wm-gloss"
+          d="M54 84 a31 31 0 0 1 32 -19 l-1.5 5 a26 26 0 0 0 -26 16.5 z"
+        ></path>
+        <ellipse
+          class="wm-gloss-soft"
+          cx="101"
+          cy="117"
+          rx="5"
+          ry="2"
+          transform="rotate(-45 101 117)"
+        ></ellipse>
+        <rect class="wm-chrome" x="121" y="86" width="7" height="26" rx="3.5"></rect>
       </svg>
     `;
   }
 
+  /** Clothes tumbling in the drum: a towel, a T-shirt, a sock and a light cloth. */
   private _renderLaundry(): TemplateResult {
     return svg`
-      <path class="wm-water" d="M45.5 106 q8 -5 17 0 t17 0 t17 0 t18 0 a35 35 0 0 1 -69 0 z"></path>
-      <path class="wm-laundry-1" d="M50 116 q6 -16 22 -12 q8 4 4 14 q-8 12 -20 8 q-8 -3 -6 -10 z"></path>
-      <path class="wm-laundry-2" d="M78 106 q10 -10 22 -2 q6 6 0 14 q-10 8 -20 2 q-6 -6 -2 -14 z"></path>
-      <path class="wm-laundry-3" d="M66 122 q10 -6 22 0 q4 6 -4 10 q-10 4 -18 -2 q-4 -4 0 -8 z"></path>
-      <circle class="wm-bubble" cx="58" cy="98" r="2"></circle>
-      <circle class="wm-bubble" cx="96" cy="96" r="1.6"></circle>
-      <circle class="wm-bubble" cx="88" cy="128" r="1.8"></circle>
-      <circle class="wm-bubble" cx="104" cy="112" r="1.4"></circle>
+      <g clip-path="url(#wm-clip-glass)">
+        <g class="cloth c-neutral" transform="translate(62 117) rotate(12) scale(1.35)">
+          <path class="fabric" d="M-11 -3 q4 -8 12 -6 q9 1 10 7 q0 7 -9 8 q-10 1 -13 -3 q-2 -3 0 -6 z"></path>
+          <path class="fold" d="M-6 -2 q5 3 11 0"></path>
+          <path class="fold" d="M-3 3 q4 2 8 -1"></path>
+        </g>
+        <g class="cloth c-2" transform="translate(99 110) rotate(28) scale(1.3)">
+          <rect class="fabric" x="-13" y="-8" width="26" height="16" rx="3"></rect>
+          <path class="stripe" d="M-8 -8 v16 M-5 -8 v16"></path>
+          <path class="fold" d="M3 -8 q-3 8 1 16"></path>
+          <path class="sheen" d="M-11 -6.5 h8"></path>
+        </g>
+        <g class="cloth c-1" transform="translate(72 104) rotate(-18) scale(1.35)">
+          <path
+            class="fabric"
+            d="M-6 -12 q6 5 12 0 l10 5 l-3.5 7.5 l-4.5 -2 v14.5 h-16 v-14.5 l-4.5 2 l-3.5 -7.5 z"
+          ></path>
+          <path class="fold" d="M-3 -1 q3 6 -1 12"></path>
+          <path class="fold" d="M4 2 q-2 4 1 9"></path>
+          <path class="sheen" d="M-5.5 -11 q5.5 4 11 0"></path>
+        </g>
+        <g class="cloth c-3" transform="translate(91 125) rotate(-35) scale(1.3)">
+          <path
+            class="fabric"
+            d="M-4 -11 h8 v11 q0 7 -7 7 h-6 q-5 0 -5 -4.5 q0 -4.5 5 -4.5 h5 z"
+          ></path>
+          <rect class="stripe-fill" x="-4" y="-11" width="8" height="3"></rect>
+          <path class="fold" d="M-4 0 q2 2 4 0"></path>
+        </g>
+      </g>
+    `;
+  }
+
+  /** Still water and foam over the lower part of the glass. */
+  private _renderWater(): TemplateResult {
+    return svg`
+      <g clip-path="url(#wm-clip-glass)">
+        <path
+          class="wm-water"
+          d="M44 114 q6 -3 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 V140 H44 z"
+        ></path>
+        <path class="wm-water-line" d="M44 114 q6 -3 12 0 t12 0 t12 0 t12 0 t12 0 t12 0"></path>
+        ${[
+          [52, 112.5, 2.2],
+          [57, 111, 1.4],
+          [66, 113, 1.8],
+          [84, 111.5, 2.4],
+          [90, 113.5, 1.3],
+          [101, 112, 2],
+          [107, 113.5, 1.5],
+        ].map(([cx, cy, r]) => svg`<circle class="wm-foam" cx=${cx} cy=${cy} r=${r}></circle>`)}
+        ${[
+          [60, 118, 1.6],
+          [76, 126, 1.2],
+          [98, 122, 1.8],
+          [86, 116, 1],
+          [68, 132, 1.3],
+        ].map(([cx, cy, r]) => svg`<circle class="wm-bubble" cx=${cx} cy=${cy} r=${r}></circle>`)}
+      </g>
     `;
   }
 

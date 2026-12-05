@@ -8,13 +8,18 @@ export const washingMachineCardStyles = css`
   :host {
     height: 100%;
     /* Card-local aliases of the shared tokens (src/styles/tokens.ts). */
-    --wm-body: color-mix(in srgb, var(--hap-track) 70%, var(--hap-surface));
-    --wm-panel: color-mix(in srgb, var(--hap-track) 85%, var(--hap-surface));
-    --wm-edge: color-mix(in srgb, var(--hap-text) 18%, transparent);
-    --wm-metal: color-mix(in srgb, var(--hap-track) 75%, black 8%);
-    --wm-metal-dark: color-mix(in srgb, var(--hap-track) 55%, black 30%);
-    --wm-glass: color-mix(in srgb, var(--hap-text) 55%, var(--hap-surface));
-    --wm-laundry: var(--hap-primary);
+    --wm-body-top: color-mix(in srgb, var(--hap-track) 35%, var(--hap-surface));
+    --wm-body-bottom: color-mix(in srgb, var(--hap-track) 92%, black);
+    --wm-shade: var(--hap-text);
+    --wm-edge: color-mix(in srgb, var(--hap-text) 16%, transparent);
+    --wm-metal-light: color-mix(in srgb, var(--hap-track) 45%, white);
+    --wm-metal-mid: color-mix(in srgb, var(--hap-track) 88%, black);
+    --wm-metal-dark: color-mix(in srgb, var(--hap-track) 60%, black);
+    --wm-gasket: color-mix(in srgb, var(--hap-track) 30%, black);
+    --wm-glass-centre: color-mix(in srgb, var(--hap-track) 70%, black);
+    --wm-glass-edge: color-mix(in srgb, var(--hap-track) 30%, black);
+    --wm-display: color-mix(in srgb, var(--hap-track) 12%, black);
+    --wm-water: var(--hap-primary);
   }
 
   ha-card {
@@ -88,52 +93,100 @@ export const washingMachineCardStyles = css`
     max-height: 100%;
   }
 
-  .wm-shadow {
-    fill: color-mix(in srgb, var(--hap-text) 12%, transparent);
+  /* Gradient stops (see the <defs> in the card's SVG). */
+  .s-body-top {
+    stop-color: var(--wm-body-top);
+  }
+
+  .s-body-bottom {
+    stop-color: var(--wm-body-bottom);
+  }
+
+  .s-sheen {
+    stop-color: var(--hap-highlight);
+  }
+
+  .s-shade {
+    stop-color: var(--wm-shade);
+  }
+
+  .s-metal-light {
+    stop-color: var(--wm-metal-light);
+  }
+
+  .s-metal-mid {
+    stop-color: var(--wm-metal-mid);
+  }
+
+  .s-metal-dark {
+    stop-color: var(--wm-metal-dark);
+  }
+
+  .s-glass-centre {
+    stop-color: var(--wm-glass-centre);
+  }
+
+  .s-glass-edge {
+    stop-color: var(--wm-glass-edge);
+  }
+
+  /* Cabinet */
+  .wm-floor {
+    fill: color-mix(in srgb, var(--wm-shade) 14%, transparent);
+  }
+
+  .wm-foot {
+    fill: var(--wm-metal-dark);
   }
 
   .wm-body {
-    fill: var(--wm-body);
+    fill: url(#wm-g-body);
   }
 
   .wm-panel {
-    fill: var(--wm-panel);
+    fill: color-mix(in srgb, var(--wm-shade) 5%, transparent);
+  }
+
+  .wm-side {
+    fill: url(#wm-g-side);
+  }
+
+  .wm-outline {
+    fill: none;
+    stroke: var(--wm-edge);
   }
 
   .wm-seam {
     stroke: var(--wm-edge);
-    stroke-width: 1;
   }
 
+  .wm-sheen-line {
+    stroke: var(--hap-highlight);
+  }
+
+  /* Control panel */
   .wm-drawer {
-    fill: var(--wm-body);
+    fill: color-mix(in srgb, var(--wm-shade) 4%, transparent);
     stroke: var(--wm-edge);
   }
 
-  .wm-drawer-handle {
-    fill: var(--wm-metal);
+  .wm-drawer-grip {
+    fill: color-mix(in srgb, var(--wm-shade) 22%, transparent);
   }
 
   .wm-display {
-    fill: color-mix(in srgb, var(--hap-text) 85%, var(--hap-surface));
+    fill: var(--wm-display);
   }
 
-  .wm-display-dot {
-    fill: var(--hap-highlight);
+  .wm-display-glass {
+    fill: var(--hap-highlight-soft);
+    opacity: 0.5;
   }
 
-  .wm-knob-ring {
-    fill: var(--wm-metal-dark);
-  }
-
-  .wm-knob {
-    fill: var(--wm-metal);
-  }
-
-  .wm-knob-mark {
-    stroke: var(--wm-metal-dark);
-    stroke-width: 2;
-    stroke-linecap: round;
+  .wm-display-icon {
+    fill: none;
+    stroke: color-mix(in srgb, var(--wm-metal-light) 45%, transparent);
+    stroke-width: 0.8;
   }
 
   .wm-led {
@@ -142,61 +195,156 @@ export const washingMachineCardStyles = css`
 
   .state-on .wm-led {
     fill: var(--hap-on);
+    filter: drop-shadow(0 0 1.5px var(--hap-on));
   }
 
-  .wm-door-ring {
-    fill: var(--wm-metal);
+  .state-on .wm-display-icon:first-of-type {
+    stroke: var(--hap-on);
+  }
+
+  .wm-tick {
     stroke: var(--wm-edge);
+    stroke-width: 1;
+    stroke-linecap: round;
   }
 
-  .wm-door-inner {
-    fill: var(--wm-metal-dark);
+  .wm-knob-shadow,
+  .wm-door-shadow {
+    fill: color-mix(in srgb, var(--wm-shade) 18%, transparent);
+  }
+
+  .wm-chrome {
+    fill: url(#wm-g-chrome);
+    stroke: var(--wm-edge);
+    stroke-width: 0.5;
+  }
+
+  .wm-chrome-rev {
+    fill: url(#wm-g-chrome-rev);
+  }
+
+  .wm-knob-mark {
+    stroke: var(--wm-metal-dark);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  /* Door and drum */
+  .wm-gasket {
+    fill: var(--wm-gasket);
   }
 
   .wm-glass {
-    fill: var(--wm-glass);
+    fill: url(#wm-g-glass);
+  }
+
+  .wm-holes {
+    fill: url(#wm-holes);
+  }
+
+  .wm-hole {
+    fill: color-mix(in srgb, black 45%, transparent);
+  }
+
+  .wm-drum-back {
+    fill: none;
+    stroke: color-mix(in srgb, var(--wm-metal-light) 25%, transparent);
+    stroke-width: 1.5;
   }
 
   .wm-baffle {
-    fill: color-mix(in srgb, var(--wm-glass) 70%, white);
-  }
-
-  .wm-hub {
-    fill: color-mix(in srgb, var(--wm-glass) 80%, black);
-  }
-
-  .wm-water {
-    fill: color-mix(in srgb, var(--hap-primary) 30%, transparent);
-  }
-
-  .wm-laundry-1 {
-    fill: var(--wm-laundry);
-  }
-
-  .wm-laundry-2 {
-    fill: color-mix(in srgb, var(--wm-laundry) 55%, white);
-  }
-
-  .wm-laundry-3 {
-    fill: color-mix(in srgb, var(--wm-laundry) 70%, black);
-  }
-
-  .wm-bubble {
-    fill: var(--hap-highlight);
+    fill: var(--wm-metal-mid);
+    stroke: var(--wm-metal-dark);
+    stroke-width: 0.5;
   }
 
   .wm-gloss {
     fill: var(--hap-highlight);
   }
 
-  .wm-door-handle {
-    fill: var(--wm-metal-dark);
+  .wm-gloss-soft {
+    fill: var(--hap-highlight-soft);
   }
 
-  /* The drum keeps its angle when it stops: the animation is paused, not removed. */
+  /* Water */
+  .wm-water {
+    fill: color-mix(in srgb, var(--wm-water) 20%, transparent);
+  }
+
+  .wm-water-line {
+    fill: none;
+    stroke: color-mix(in srgb, var(--wm-water) 40%, white);
+    stroke-width: 0.8;
+  }
+
+  .wm-foam {
+    fill: color-mix(in srgb, var(--hap-highlight) 70%, transparent);
+    stroke: var(--hap-highlight);
+    stroke-width: 0.4;
+  }
+
+  .wm-bubble {
+    fill: var(--hap-highlight-soft);
+    stroke: var(--hap-highlight);
+    stroke-width: 0.5;
+  }
+
+  /* Laundry: each garment sets --wm-cloth; folds and sheen are shades of it. */
+  .cloth.c-1 {
+    --wm-cloth: var(--hap-decor-1);
+  }
+
+  .cloth.c-2 {
+    --wm-cloth: var(--hap-decor-2);
+  }
+
+  .cloth.c-3 {
+    --wm-cloth: var(--hap-decor-3);
+  }
+
+  .cloth.c-neutral {
+    --wm-cloth: var(--wm-metal-light);
+  }
+
+  .cloth .fabric {
+    fill: var(--wm-cloth);
+    stroke: color-mix(in srgb, var(--wm-cloth) 70%, black);
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+  }
+
+  .cloth .fold {
+    fill: none;
+    stroke: color-mix(in srgb, var(--wm-cloth) 65%, black);
+    stroke-width: 0.9;
+    stroke-linecap: round;
+    opacity: 0.8;
+  }
+
+  .cloth .sheen {
+    fill: none;
+    stroke: color-mix(in srgb, var(--wm-cloth) 45%, white);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+  }
+
+  .cloth .stripe {
+    fill: none;
+    stroke: color-mix(in srgb, var(--wm-cloth) 40%, white);
+    stroke-width: 1.4;
+  }
+
+  .cloth .stripe-fill {
+    fill: color-mix(in srgb, var(--wm-cloth) 40%, white);
+  }
+
+  /*
+   * The drum turns around the door centre (80, 99 in SVG units). It keeps its
+   * angle when it stops: the animation is paused, not removed.
+   */
   .drum {
-    transform-box: fill-box;
-    transform-origin: center;
+    transform-box: view-box;
+    transform-origin: 80px 99px;
     animation: wm-spin 2s linear infinite;
     animation-play-state: paused;
   }
