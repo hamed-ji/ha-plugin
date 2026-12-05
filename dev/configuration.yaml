@@ -22,8 +22,7 @@ frontend:
 
 # 3) Example card config (paste into a dashboard card's YAML editor):
 #
-# type: custom:example-card
-# entity: sensor.living_room_temperature
-# name: Living room
-# icon: mdi:thermometer
-# show_state: true
+# type: custom:washing-machine-card
+# entity: sensor.washing_machine_status
+# remaining_time_entity: sensor.washing_machine_time_left
+# name: Washing Machine

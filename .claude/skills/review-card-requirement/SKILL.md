@@ -20,6 +20,7 @@ Resolve the requirements file as `src/cards/<card-name>/REQUIREMENTS.md`. If tha
    - Undefined terms, data, units, or formats
    - Missing acceptance criteria. How do we know the work is done?
    - Dependencies, assumptions, and non-functional needs (performance, accessibility, config, compatibility)
+   - Colours and styling that don't fit the shared tokens in `src/styles/tokens.ts` (rules in `.claude/skills/card-style-tokens/SKILL.md`): raw colours instead of HA theme variables or semantic states, a state colour that means something different from the same colour in other cards, or states (low/high, charging/idle, unavailable) with no colour given
 3. Write the questions file next to the requirements file, named `REQUIREMENTS.questions.md`. For example, `src/cards/battery-card/REQUIREMENTS.md` gets `src/cards/battery-card/REQUIREMENTS.questions.md`. If that file already exists, stop and tell the user to run `/apply-answers` first, or ask before you overwrite it.
 4. Only ask questions that would change the requirements. Skip anything the document already answers. Where a sensible default exists, suggest it so the user can just reply "yes".
 5. Give every question one severity level:

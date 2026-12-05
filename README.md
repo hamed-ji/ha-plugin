@@ -4,11 +4,11 @@ Custom dashboard cards and themes for [Home Assistant](https://www.home-assistan
 
 ## Contents
 
-| Type  | Name            | Description                                   |
-| ----- | --------------- | --------------------------------------------- |
-| Card  | `example-card`  | Shows an entity's icon, name and state        |
-| Card  | `battery-card`  | Battery level with charging / discharging power |
-| Theme | `example-theme` | Light/dark theme with rounded, soft cards     |
+| Type  | Name                   | Description                                         |
+| ----- | ---------------------- | --------------------------------------------------- |
+| Card  | `battery-card`         | Battery level with charging / discharging power     |
+| Card  | `washing-machine-card` | Washing machine status, spinning drum, time left    |
+| Theme | `example-theme`        | Light/dark theme with rounded, soft cards           |
 
 ## Development
 
@@ -48,16 +48,6 @@ into `<config>/www/` and add it as a dashboard resource. See `dev/configuration.
 3. Restart Home Assistant (or call `frontend.reload_themes`), then pick the theme in your profile.
 
 ## Cards
-
-### example-card
-
-```yaml
-type: custom:example-card
-entity: sensor.living_room_temperature
-name: Living room      # optional
-icon: mdi:thermometer  # optional
-show_state: true       # optional, default true
-```
 
 ### battery-card
 
@@ -99,10 +89,45 @@ Notes:
   each in `W`, `kW` or without a unit (treated as `W`). Other units show a warning.
 - `max_power` sets the full half-width of the bar, for both directions.
 
+### washing-machine-card
+
+Shows a washing machine with its name, an *On* / *Off* badge, an illustration whose
+drum turns while the machine runs, and the remaining time of the current cycle.
+
+Requires Home Assistant **2024.11** or newer.
+
+Minimal:
+
+```yaml
+type: custom:washing-machine-card
+entity: sensor.washing_machine_status
+```
+
+Full:
+
+```yaml
+type: custom:washing-machine-card
+entity: sensor.washing_machine_status                    # sensor, binary_sensor or switch
+remaining_time_entity: sensor.washing_machine_time_left  # optional
+name: Washing Machine    # optional, defaults to the entity's friendly name
+tap_action:              # optional, default more-info
+  action: more-info
+```
+
+Notes:
+
+- `off` shows the machine as *Off*; `unavailable` / `unknown` as offline; any other
+  state as *On*. The drum turns (2 s per turn) in the states `spinning`, `rinsing`,
+  `running`, `detecting`, `on`, `washing`, `wash`, `rinse`, `spin` and `drying`, and
+  never when reduced motion is requested.
+- `remaining_time_entity` is either numeric in `s`, `min` or `h` (no unit is treated
+  as minutes), or a `device_class: timestamp` sensor with the finish time, which counts
+  down live. It is shown as `H:MM`, rounded up to the next minute; `-:--` means no value.
+
 ## Adding a new card
 
 1. Create `src/cards/<my-card>/` with `<my-card>.ts`, optional `<my-card>-editor.ts`
-   and `styles.ts` (copy `example-card` as a starting point).
+   and `styles.ts` (use `battery-card` as a starting point).
 2. Add the element names to `src/const.ts` and the config interface to `src/types.ts`.
 3. Import the card in `src/index.ts` and call `registerCard(...)` for it.
 

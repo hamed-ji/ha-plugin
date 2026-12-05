@@ -62,7 +62,8 @@ Follow `example-card.ts`:
 - Checks that need `hass` (units, entity existence) happen at render time, not in `setConfig`.
 
 ### Styling (`styles.ts`)
-- Use HA theme variables (`--primary-color`, `--primary-text-color`, `--secondary-text-color`, `--secondary-background-color`, `--disabled-text-color`, `--success-color`, `--warning-color`, `--error-color`, ...) with the fallbacks the requirements give: `var(--success-color, #43a047)`. No hard-coded colors otherwise, so light and dark themes both work.
+- Follow the rules in `.claude/skills/card-style-tokens/SKILL.md`. Colours, radii, font sizes and durations come from the `--hap-*` tokens in `src/styles/tokens.ts` (brought in by `sharedStyles`), never from literals or HA theme variables directly. When the requirements name an HA variable (`--success-color`), use the token that maps it; pick the semantic token for card states (`--hap-level-*`, `--hap-flow-*`, `--hap-unavailable`, ...). If the requirements need a colour or fallback no token covers, add a token first (`/card-style-tokens add-token`). `npm run lint` checks this.
+- Reuse the shared patterns in `sharedStyles` (`.chip`, focus ring, `hap-pulse` / `hap-stripes` keyframes) instead of writing card copies.
 - Use the exact sizes, radii, gaps and font sizes the requirements give. Text uses the theme font family.
 - Transitions/animations only where specified, and disabled under `@media (prefers-reduced-motion: reduce)`.
 - Width-dependent layout uses a `ResizeObserver` on the card (connect in `connectedCallback`/`firstUpdated`, disconnect in `disconnectedCallback`) when the requirements say "card width", not viewport media queries.
@@ -114,7 +115,7 @@ npm run lint
 npm test
 ```
 
-(`npm test` only if a test script exists.) Then run `npx prettier --check "src/**/*.ts"` and fix formatting with `npm run format` if needed.
+(`npm test` only if a test script exists. `npm run lint` includes the style token check, `npm run lint:styles`.) Then run `npx prettier --check "src/**/*.ts"` and fix formatting with `npm run format` if needed.
 
 Then walk the checklist from the Plan: for each acceptance criterion, confirm where it is satisfied (file and function, or test name). Re-read the requirements one more time, section by section, against the code to catch anything missed, especially exact strings, defaults and error messages.
 
@@ -126,5 +127,6 @@ Report:
 - The files created and changed, one line each.
 - Build, lint and test results (with counts), stated plainly; if anything still fails, say so with the output.
 - Acceptance criteria: how many are covered by unit tests, how many by build/lint, and the list of those that still need a **manual check in Home Assistant** (layout, themes, RTL, editor, sizing), with the YAML to paste for testing.
+- Any token you added to `src/styles/tokens.ts`.
 - Every decision you made where the requirements were silent, and any suggested defaults you used from unanswered questions.
 - Any requirement you could not implement, and why.

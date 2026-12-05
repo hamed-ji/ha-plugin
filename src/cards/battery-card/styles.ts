@@ -12,15 +12,16 @@ import { css } from 'lit';
 export const batteryCardStyles = css`
   :host {
     height: 100%;
-    --bc-primary: var(--primary-color, #03a9f4);
-    --bc-track: var(--secondary-background-color, #e5e5e5);
-    --bc-low: var(--error-color, #db4437);
-    --bc-medium: var(--warning-color, #ffa600);
-    --bc-high: var(--success-color, #43a047);
-    --bc-charge: var(--success-color, #43a047);
-    --bc-discharge: var(--error-color, #db4437);
-    --bc-idle: var(--secondary-text-color, #727272);
-    --bc-disabled: var(--disabled-text-color, #bdbdbd);
+    /* Card-local aliases of the shared tokens (src/styles/tokens.ts). */
+    --bc-primary: var(--hap-primary);
+    --bc-track: var(--hap-track);
+    --bc-low: var(--hap-level-low);
+    --bc-medium: var(--hap-level-medium);
+    --bc-high: var(--hap-level-high);
+    --bc-charge: var(--hap-flow-in);
+    --bc-discharge: var(--hap-flow-out);
+    --bc-idle: var(--hap-flow-idle);
+    --bc-disabled: var(--hap-unavailable);
   }
 
   ha-card {
@@ -50,15 +51,11 @@ export const batteryCardStyles = css`
         color-mix(in srgb, var(--bc-primary) 10%, transparent),
         transparent 70%
       );
-    transition: background 600ms ease;
+    transition: background var(--hap-duration-slow) var(--hap-easing);
   }
 
   ha-card.interactive {
     cursor: pointer;
-  }
-
-  ha-card:focus-visible {
-    outline: 2px solid var(--bc-primary);
   }
 
   .content {
@@ -87,55 +84,30 @@ export const batteryCardStyles = css`
   .title .name {
     flex: 1 1 auto;
     min-width: 0;
-    font-size: 16px;
-    font-weight: 500;
+    font-size: var(--hap-font-size-title);
+    font-weight: var(--hap-font-weight-medium);
     line-height: 24px;
     letter-spacing: 0.01em;
-    color: var(--primary-text-color);
+    color: var(--hap-text);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .chip {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 20px;
-    padding: 0 8px;
-    border-radius: 10px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    line-height: 20px;
-    color: var(--bc-chip);
-    background: color-mix(in srgb, var(--bc-chip) 14%, transparent);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bc-chip) 35%, transparent);
-  }
-
-  .chip .dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-    box-shadow: 0 0 6px currentColor;
-  }
-
+  /* .chip and .chip .dot come from sharedStyles. */
   .chip.flow-charging {
-    --bc-chip: var(--bc-charge);
+    --hap-chip-color: var(--bc-charge);
   }
   .chip.flow-discharging {
-    --bc-chip: var(--bc-discharge);
+    --hap-chip-color: var(--bc-discharge);
   }
   .chip.flow-idle {
-    --bc-chip: var(--bc-idle);
+    --hap-chip-color: var(--bc-idle);
   }
 
   .chip.flow-charging .dot,
   .chip.flow-discharging .dot {
-    animation: bc-pulse 1.6s ease-in-out infinite;
+    animation: hap-pulse 1.6s ease-in-out infinite;
   }
 
   /* ---------- Battery group ---------- */
@@ -164,7 +136,7 @@ export const batteryCardStyles = css`
     position: relative;
     box-sizing: border-box;
     border: 2px solid var(--bc-primary);
-    border-radius: 8px;
+    border-radius: var(--hap-radius-md);
     padding: 4px;
     width: 100%;
     background: linear-gradient(
@@ -177,25 +149,25 @@ export const batteryCardStyles = css`
       0 0 14px color-mix(in srgb, var(--bc-primary) 35%, transparent),
       inset 0 0 10px color-mix(in srgb, var(--bc-primary) 22%, transparent);
     transition:
-      border-color 300ms ease,
-      box-shadow 300ms ease;
+      border-color var(--hap-duration) var(--hap-easing),
+      box-shadow var(--hap-duration) var(--hap-easing);
   }
 
   .inner {
     position: relative;
     height: 100%;
-    border-radius: 4px;
+    border-radius: var(--hap-radius-sm);
     overflow: hidden;
     background: color-mix(in srgb, var(--bc-track) 85%, transparent);
     box-shadow:
-      inset 0 1px 3px rgba(0, 0, 0, 0.25),
+      var(--hap-shadow-inset),
       inset 0 0 0 1px color-mix(in srgb, var(--bc-primary) 10%, transparent);
   }
 
   .fill {
     position: relative;
     height: 100%;
-    border-radius: 4px;
+    border-radius: var(--hap-radius-sm);
     overflow: hidden;
     background: linear-gradient(
       180deg,
@@ -207,8 +179,8 @@ export const batteryCardStyles = css`
       inset 0 0 12px color-mix(in srgb, white 25%, transparent),
       inset -1px 0 0 color-mix(in srgb, white 45%, transparent);
     transition:
-      width 300ms ease,
-      background 300ms ease;
+      width var(--hap-duration) var(--hap-easing),
+      background var(--hap-duration) var(--hap-easing);
   }
 
   /* Glossy highlight across the top of the fill. */
@@ -220,7 +192,7 @@ export const batteryCardStyles = css`
     top: 3px;
     height: 32%;
     border-radius: 3px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0));
+    background: linear-gradient(180deg, var(--hap-highlight), transparent);
     pointer-events: none;
   }
 
@@ -235,7 +207,7 @@ export const batteryCardStyles = css`
     background: linear-gradient(
       90deg,
       transparent,
-      rgba(255, 255, 255, 0.35),
+      color-mix(in srgb, var(--hap-highlight) 78%, transparent),
       transparent
     );
     animation: bc-sweep 2.4s ease-in-out infinite;
@@ -251,12 +223,12 @@ export const batteryCardStyles = css`
   .cap {
     box-sizing: border-box;
     border: 2px solid var(--bc-primary);
-    border-radius: 2px;
+    border-radius: var(--hap-radius-xs);
     background: color-mix(in srgb, var(--bc-primary) 25%, transparent);
     box-shadow: 0 0 10px color-mix(in srgb, var(--bc-primary) 40%, transparent);
     transition:
-      border-color 300ms ease,
-      box-shadow 300ms ease;
+      border-color var(--hap-duration) var(--hap-easing),
+      box-shadow var(--hap-duration) var(--hap-easing);
   }
 
   .flow-charging .cap {
@@ -302,16 +274,16 @@ export const batteryCardStyles = css`
   }
 
   .percent {
-    font-size: 20px;
-    font-weight: 500;
+    font-size: var(--hap-font-size-value);
+    font-weight: var(--hap-font-weight-medium);
     line-height: 28px;
-    color: var(--primary-text-color);
+    color: var(--hap-text);
     text-shadow: 0 0 12px color-mix(in srgb, var(--bc-level) 45%, transparent);
   }
 
   .power {
-    font-size: 12px;
-    font-weight: 500;
+    font-size: var(--hap-font-size-label);
+    font-weight: var(--hap-font-weight-medium);
     line-height: 16px;
   }
 
@@ -345,10 +317,10 @@ export const batteryCardStyles = css`
     box-sizing: border-box;
     width: 100%;
     height: 20px;
-    border-radius: 10px;
+    border-radius: var(--hap-radius-pill);
     background: color-mix(in srgb, var(--bc-track) 85%, transparent);
     box-shadow:
-      inset 0 1px 3px rgba(0, 0, 0, 0.25),
+      var(--hap-shadow-inset),
       inset 0 0 0 1px color-mix(in srgb, var(--bc-primary) 22%, transparent);
   }
 
@@ -375,15 +347,19 @@ export const batteryCardStyles = css`
     position: absolute;
     top: 0;
     bottom: 0;
-    border-radius: 8px;
+    border-radius: var(--hap-radius-pill);
     --bc-bar: var(--bc-idle);
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 60%),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--hap-highlight) 78%, transparent),
+        transparent 60%
+      ),
       var(--bc-bar);
     box-shadow:
       0 0 10px color-mix(in srgb, var(--bc-bar) 60%, transparent),
       0 0 2px color-mix(in srgb, var(--bc-bar) 80%, transparent);
-    transition: width 300ms ease;
+    transition: width var(--hap-duration) var(--hap-easing);
     overflow: hidden;
   }
 
@@ -394,11 +370,11 @@ export const batteryCardStyles = css`
     inset: 0;
     background: repeating-linear-gradient(
       -60deg,
-      rgba(255, 255, 255, 0.18) 0 6px,
+      var(--hap-highlight-soft) 0 6px,
       transparent 6px 12px
     );
     background-size: 24px 100%;
-    animation: bc-stripes 900ms linear infinite;
+    animation: hap-stripes 900ms linear infinite;
   }
 
   .bar-fill.dir-charging {
@@ -450,25 +426,6 @@ export const batteryCardStyles = css`
     60%,
     100% {
       left: 100%;
-    }
-  }
-
-  @keyframes bc-stripes {
-    from {
-      background-position: 0 0;
-    }
-    to {
-      background-position: 24px 0;
-    }
-  }
-
-  @keyframes bc-pulse {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.35;
     }
   }
 

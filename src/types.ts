@@ -12,14 +12,6 @@ export interface CustomCardInfo {
   documentationURL?: string;
 }
 
-export interface ExampleCardConfig extends LovelaceCardConfig {
-  type: string;
-  entity: string;
-  name?: string;
-  icon?: string;
-  show_state?: boolean;
-}
-
 export interface BatteryCardConfig extends LovelaceCardConfig {
   type: string;
   entity: string;
@@ -32,6 +24,14 @@ export interface BatteryCardConfig extends LovelaceCardConfig {
   show_percentage?: boolean;
   low_threshold?: number;
   high_threshold?: number;
+  tap_action?: ActionConfig;
+}
+
+export interface WashingMachineCardConfig extends LovelaceCardConfig {
+  type: string;
+  entity: string;
+  remaining_time_entity?: string;
+  name?: string;
   tap_action?: ActionConfig;
 }
 
