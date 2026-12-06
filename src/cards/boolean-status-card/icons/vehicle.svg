@@ -1,0 +1,74 @@
+<svg class="dc-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Vehicle detected">
+  <style>
+    .dc-icon {
+      --t: var(--hap-track, #e5e5e5); --s: var(--hap-surface, #ffffff); --x: var(--hap-text, #212121);
+      --p: var(--hap-primary, #03a9f4); --d1: var(--hap-decor-1, #2196f3); --d2: var(--hap-decor-2, #f44336); --d3: var(--hap-decor-3, #ffc107);
+      --body-top: color-mix(in srgb, var(--t) 35%, var(--s)); --body-bottom: color-mix(in srgb, var(--t) 92%, black);
+      --edge: color-mix(in srgb, var(--x) 16%, transparent);
+      --ml: color-mix(in srgb, var(--t) 45%, white); --mm: color-mix(in srgb, var(--t) 88%, black); --md: color-mix(in srgb, var(--t) 60%, black);
+      --gc: color-mix(in srgb, var(--t) 70%, black); --ge: color-mix(in srgb, var(--t) 30%, black); --disp: color-mix(in srgb, var(--t) 12%, black);
+    }
+    .dc-icon .floor { fill: color-mix(in srgb, var(--x) 14%, transparent); }
+    .dc-icon .outline { fill: none; stroke: var(--edge); stroke-width: 0.75; }
+    .dc-icon .sheen { fill: none; stroke: white; stroke-opacity: 0.7; stroke-width: 0.75; stroke-linecap: round; }
+    .dc-icon .gloss { fill: white; opacity: 0.6; }
+    .dc-icon .dark { fill: var(--disp); }
+    .dc-icon .bracket { fill: none; stroke: var(--p); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <linearGradient id="veh-chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" style="stop-color: var(--ml)"/><stop offset="0.45" style="stop-color: var(--mm)"/>
+      <stop offset="0.6" style="stop-color: var(--md)"/><stop offset="1" style="stop-color: var(--ml)"/>
+    </linearGradient>
+    <linearGradient id="veh-chrome-rev" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" style="stop-color: var(--ml)"/><stop offset="0.5" style="stop-color: var(--mm)"/><stop offset="1" style="stop-color: var(--md)"/>
+    </linearGradient>
+    <radialGradient id="veh-glass" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" style="stop-color: var(--gc)"/><stop offset="1" style="stop-color: var(--ge)"/>
+    </radialGradient>
+    <linearGradient id="veh-side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="white" stop-opacity="0.6"/><stop offset="0.15" stop-color="white" stop-opacity="0"/>
+      <stop offset="0.8" stop-color="black" stop-opacity="0"/><stop offset="1" stop-color="black" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="veh-paint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color: color-mix(in srgb, var(--d1) 70%, white)"/>
+      <stop offset="0.45" style="stop-color: var(--d1)"/>
+      <stop offset="1" style="stop-color: color-mix(in srgb, var(--d1) 70%, black)"/>
+    </linearGradient>
+    <radialGradient id="veh-lamp" cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="white"/>
+      <stop offset="0.5" style="stop-color: color-mix(in srgb, var(--d3) 45%, white)"/>
+      <stop offset="1" style="stop-color: var(--d3)"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse class="floor" cx="32" cy="55.5" rx="25" ry="2.2"/>
+  <rect class="dark" x="10" y="43" width="9" height="12" rx="2.5"/>
+  <rect class="dark" x="45" y="43" width="9" height="12" rx="2.5"/>
+
+  <!-- mirrors -->
+  <rect x="5" y="26" width="7" height="4.5" rx="2.2" style="fill: color-mix(in srgb, var(--d1) 75%, black)"/>
+  <rect x="52" y="26" width="7" height="4.5" rx="2.2" style="fill: color-mix(in srgb, var(--d1) 75%, black)"/>
+
+  <!-- cabin and windscreen -->
+  <path d="M16 32 L19.5 19 Q20.5 15.5 24 15.5 H40 Q43.5 15.5 44.5 19 L48 32 Z" fill="url(#veh-paint)"/>
+  <path d="M19 31 L22 20.5 Q22.6 18.5 24.6 18.5 H39.4 Q41.4 18.5 42 20.5 L45 31 Z" fill="url(#veh-glass)"/>
+  <path d="M25 30.5 L30.5 19 H34 L28.5 30.5 Z" fill="white" opacity="0.22"/>
+  <line class="sheen" x1="24" y1="16.4" x2="40" y2="16.4"/>
+
+  <!-- body -->
+  <rect x="7" y="30" width="50" height="17" rx="6" fill="url(#veh-paint)"/>
+  <rect x="7" y="30" width="50" height="17" rx="6" fill="url(#veh-side)"/>
+  <rect class="outline" x="7.4" y="30.4" width="49.2" height="16.2" rx="5.6"/>
+  <line class="sheen" x1="12" y1="31.2" x2="52" y2="31.2"/>
+
+  <!-- lights and grille -->
+  <rect x="10" y="34" width="11" height="5.5" rx="2.75" fill="url(#veh-lamp)" style="stroke: color-mix(in srgb, var(--d1) 60%, black)" stroke-width="0.6"/>
+  <rect x="43" y="34" width="11" height="5.5" rx="2.75" fill="url(#veh-lamp)" style="stroke: color-mix(in srgb, var(--d1) 60%, black)" stroke-width="0.6"/>
+  <rect class="dark" x="24" y="35" width="16" height="6.5" rx="2"/>
+  <path d="M26 37.2 H38 M26 39.4 H38" style="stroke: var(--mm)" stroke-width="0.8" stroke-linecap="round"/>
+
+  <!-- bumper and plate -->
+  <rect x="8" y="43" width="48" height="4.5" rx="2.25" fill="url(#veh-chrome)"/>
+  <rect x="26" y="43.6" width="12" height="3.4" rx="0.8" style="fill: var(--s); stroke: var(--edge)" stroke-width="0.5"/>
+</svg>
