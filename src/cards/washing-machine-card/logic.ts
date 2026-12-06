@@ -94,11 +94,23 @@ export function isInteractive(tapAction: ActionConfigLike | undefined): boolean 
 
 export type MachineState = 'on' | 'off' | 'offline';
 
-/** Map the state of `entity` to on / off / offline (case-insensitive). */
-export function machineState(state: string | undefined | null): MachineState {
+/** Raw states (lower case) that mean the machine is switched off. */
+export const OFF_STATES = ['off', 'power_off', 'poweroff', 'power off'] as const;
+
+/**
+ * Map the state of `entity` to on / off / offline (case-insensitive).
+ * `formattedState` is the state as HA displays it: some integrations report a
+ * raw value such as `power_off` that HA translates to "Off", so a displayed
+ * "Off" also counts as off.
+ */
+export function machineState(
+  state: string | undefined | null,
+  formattedState?: string | null,
+): MachineState {
   const s = (state ?? '').trim().toLowerCase();
-  if (s === 'off') return 'off';
   if (s === 'unavailable' || s === 'unknown') return 'offline';
+  if ((OFF_STATES as readonly string[]).includes(s)) return 'off';
+  if ((formattedState ?? '').trim().toLowerCase() === 'off') return 'off';
   return 'on';
 }
 

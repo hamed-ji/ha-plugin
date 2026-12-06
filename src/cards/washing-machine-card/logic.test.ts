@@ -95,6 +95,25 @@ describe('machineState', () => {
   });
 });
 
+describe('machineState with integration-specific off values', () => {
+  it.each(['power_off', 'POWER_OFF', 'poweroff', 'Power Off'])('maps raw %s to off', (state) => {
+    expect(machineState(state)).toBe('off');
+  });
+
+  it('maps any raw state that HA displays as "Off" to off', () => {
+    expect(machineState('stopped_state', 'Off')).toBe('off');
+    expect(machineState('standby', ' off ')).toBe('off');
+  });
+
+  it('keeps on when the displayed state is not Off', () => {
+    expect(machineState('running', 'Running')).toBe('on');
+  });
+
+  it('prefers offline over a displayed "Off"', () => {
+    expect(machineState('unavailable', 'Off')).toBe('offline');
+  });
+});
+
 describe('badgeText', () => {
   it('shows the formatted entity state when on or off', () => {
     expect(badgeText('on', 'Spinning')).toBe('Spinning');

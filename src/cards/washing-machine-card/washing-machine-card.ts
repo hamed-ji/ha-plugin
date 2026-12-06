@@ -151,13 +151,12 @@ export class WashingMachineCard extends LitElement {
     const config = this._config;
     const stateObj: EntityState | undefined = this.hass.states[config.entity];
     const name = config.name ?? (stateObj ? getEntityName(stateObj) : config.entity);
-    const machine: MachineState = stateObj ? machineState(stateObj.state) : 'off';
-    const rotating = !!stateObj && isRotatingState(stateObj.state);
+    const formatted = stateObj ? formatState(this.hass, stateObj) : undefined;
+    const machine: MachineState = stateObj ? machineState(stateObj.state, formatted) : 'off';
+    const rotating = machine === 'on' && isRotatingState(stateObj?.state);
     const interactive = !!stateObj && isInteractive(config.tap_action);
 
-    const badgeText = stateObj
-      ? getBadgeText(machine, formatState(this.hass, stateObj))
-      : undefined;
+    const badgeText = formatted !== undefined ? getBadgeText(machine, formatted) : undefined;
 
     let remainingText: string | undefined;
     let remainingMissing = false;
