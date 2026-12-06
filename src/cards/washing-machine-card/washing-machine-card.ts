@@ -5,10 +5,11 @@ import type { HomeAssistant, LovelaceCardEditor } from 'custom-card-helpers';
 
 import { WASHING_MACHINE_CARD_EDITOR_NAME, WASHING_MACHINE_CARD_NAME } from '../../const';
 import type { EntityState, WashingMachineCardConfig } from '../../types';
-import { fireEvent, getEntityName } from '../../utils/helpers';
+import { fireEvent, formatState, getEntityName } from '../../utils/helpers';
 import { sharedStyles } from '../../styles/shared-styles';
 import { washingMachineCardStyles } from './styles';
 import {
+  badgeText as getBadgeText,
   formatRemaining,
   isInteractive,
   isRotatingState,
@@ -22,17 +23,11 @@ import {
 } from './logic';
 import './washing-machine-card-editor';
 
-const REMAINING_LABEL = 'Remaining Time';
-
-const FALLBACK_STATE_TEXT: Record<string, string> = {
-  on: 'On',
-  off: 'Off',
-  unavailable: 'Unavailable',
-  unknown: 'Unknown',
-};
+/** Accessible name / tooltip of the remaining-time row (it shows no text label). */
+const REMAINING_LABEL = 'Remaining time';
 
 /**
- * Washing machine card: name, on / off badge, an illustration of the machine
+ * Washing machine card: name, state badge, an illustration of the machine
  * whose drum rotates while it runs, and the remaining time of the cycle.
  *
  *   type: custom:washing-machine-card
@@ -75,7 +70,7 @@ export class WashingMachineCard extends LitElement {
 
   /** Size in sections view. */
   public getGridOptions() {
-    return { columns: 6, rows: 6, min_columns: 6, min_rows: 6 };
+    return { columns: 6, rows: 6, min_columns: 6, min_rows: 4 };
   }
 
   public connectedCallback(): void {
@@ -149,10 +144,6 @@ export class WashingMachineCard extends LitElement {
     }
   }
 
-  private _stateText(key: string): string {
-    return this.hass.localize?.(`state.default.${key}`) || FALLBACK_STATE_TEXT[key] || key;
-  }
-
   protected render() {
     if (!this._config || !this.hass) {
       return nothing;
@@ -165,7 +156,7 @@ export class WashingMachineCard extends LitElement {
     const interactive = !!stateObj && isInteractive(config.tap_action);
 
     const badgeText = stateObj
-      ? this._stateText(machine === 'offline' ? stateObj.state.trim().toLowerCase() : machine)
+      ? getBadgeText(machine, formatState(this.hass, stateObj))
       : undefined;
 
     let remainingText: string | undefined;
@@ -220,9 +211,8 @@ export class WashingMachineCard extends LitElement {
             : remainingMissing
               ? html`<ha-alert alert-type="warning">Entity not available: ${remainingId}</ha-alert>`
               : remainingText !== undefined
-                ? html`<div class="remaining" aria-hidden="true">
+                ? html`<div class="remaining" title=${REMAINING_LABEL} aria-hidden="true">
                     <ha-icon icon="mdi:clock-outline"></ha-icon>
-                    <span class="remaining-label">${REMAINING_LABEL}</span>
                     <span class="remaining-value">${remainingText}</span>
                   </div>`
                 : nothing
