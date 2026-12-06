@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import {
   NO_REMAINING_TIME,
+  OFFLINE_BADGE_TEXT,
+  badgeText,
   ROTATING_STATES,
   editorConfigFromForm,
   formatRemaining,
@@ -91,6 +93,22 @@ describe('machineState', () => {
   ])('%s → %s', (state, expected) => {
     expect(machineState(state)).toBe(expected);
   });
+});
+
+describe('badgeText', () => {
+  it('shows the formatted entity state when on or off', () => {
+    expect(badgeText('on', 'Spinning')).toBe('Spinning');
+    expect(badgeText('on', 'Rinse')).toBe('Rinse');
+    expect(badgeText('off', 'Off')).toBe('Off');
+  });
+
+  it.each(['unavailable', 'Unavailable', 'unknown', 'UNKNOWN'])(
+    'shows "⚠️ offline" for %s',
+    (state) => {
+      expect(badgeText(machineState(state), state)).toBe(OFFLINE_BADGE_TEXT);
+      expect(OFFLINE_BADGE_TEXT).toBe('⚠️ offline');
+    },
+  );
 });
 
 describe('isRotatingState', () => {

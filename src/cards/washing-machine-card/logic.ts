@@ -102,6 +102,17 @@ export function machineState(state: string | undefined | null): MachineState {
   return 'on';
 }
 
+/** Badge text shown when `entity` is `unavailable` / `unknown`. */
+export const OFFLINE_BADGE_TEXT = '⚠️ offline';
+
+/**
+ * Text of the status badge: the entity's state as HA displays it, or
+ * "⚠️ offline" when the machine is offline.
+ */
+export function badgeText(machine: MachineState, formattedState: string): string {
+  return machine === 'offline' ? OFFLINE_BADGE_TEXT : formattedState;
+}
+
 export const ROTATING_STATES = [
   'spinning',
   'rinsing',

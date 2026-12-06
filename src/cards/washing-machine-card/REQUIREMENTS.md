@@ -7,7 +7,7 @@
 
 A Home Assistant card that displays the state of a single washing machine:
 - Name
-- Status badge (*On* or *Off*)
+- Status badge (the entity's state, or *⚠️ offline*)
 - An illustration of the machine (drum with laundry)
 - Remaining time of the current cycle
 
@@ -49,13 +49,13 @@ An `entity` that doesn't exist in `hass.states` does not throw: the card shows a
 | State of `entity` | Card state |
 |-------------------|------------|
 | `off` | *off* |
-| `unavailable` / `unknown` | *offline* (behaves like *off*, except the badge text and remaining time below) |
+| `unavailable` / `unknown` | *offline* (behaves like *off*, except the badge and remaining time below) |
 | anything else | *on* |
 
-**Status badge:** uses the shared `.chip` + `.dot` pattern, with `--hap-chip-color` set by card state:
-- *on*: "On" (`hass.localize('state.default.on')`) in `--hap-on` (green, see §5)
-- *off*: "Off" (`hass.localize('state.default.off')`) in `--hap-off` (gray)
-- *offline*: the localized state text (`hass.localize('state.default.unavailable')` / `state.default.unknown`) in `--hap-unavailable`
+**Status badge:** uses the shared `.chip` + `.dot` pattern, with `--hap-chip-color` set by card state. The text is the entity's state value as HA displays it (`hass.formatEntityState(stateObj)`, e.g. "Spinning", "Rinse", "On", "Off"), not a fixed On/Off label:
+- *on*: the entity's state value in `--hap-on` (green, see §5)
+- *off*: the entity's state value in `--hap-off` (gray)
+- *offline*: the fixed text "⚠️ offline" (English only for now) in `--hap-unavailable`, for both `unavailable` and `unknown`
 
 **Illustration:**
 - Laundry is shown in the drum only when *on*; the drum is empty when *off* or *offline*.
@@ -66,7 +66,7 @@ An `entity` that doesn't exist in `hass.states` does not throw: the card shows a
 - The illustration gets `filter: grayscale(1)` and `opacity: 0.6`, changed with a `var(--hap-duration) var(--hap-easing)` transition (no transition under `prefers-reduced-motion: reduce`). The remaining-time row uses `--hap-text-secondary`.
 - The title stays at normal emphasis, and tapping still works (so more-info can be opened).
 
-**Remaining time row:** a `mdi:clock-outline` icon, the label "Remaining Time" (English only for now), and the value in `--hap-font-size-value`.
+**Remaining time row:** a `mdi:clock-outline` icon followed by the value in `--hap-font-size-value`. There is no text label; the row has a "Remaining time" `title` tooltip, and the card's `aria-label` includes "Remaining time <value>" so screen readers still announce it.
 - Hidden when `remaining_time_entity` is not configured.
 - Shows `-:--` when the entity is configured but has no value (`unavailable` / `unknown` / not parseable), or when `entity` is *offline*.
 - A configured `remaining_time_entity` that doesn't exist in `hass.states` shows a small "Entity not available" warning in the row (same as battery-card).
@@ -104,9 +104,9 @@ An `entity` that doesn't exist in `hass.states` does not throw: the card shows a
 
 ## 8. Sizing
 
-- `getGridOptions()`: `{ columns: 6, rows: 6, min_columns: 6, min_rows: 6 }` (default and minimum size).
+- `getGridOptions()`: `{ columns: 6, rows: 6, min_columns: 6, min_rows: 4 }`. Default height is 6 rows; the user can resize the card in the sections view to any height from 4 rows up.
 - `getCardSize()`: 6 (masonry).
-- The illustration is 160 px wide × 180 px tall and stays centred; it never scales up, and extra space goes around it. If the card's content area is narrower than 160 px, the illustration scales down to fit the width, keeping its aspect ratio.
+- The illustration is at most 160 px wide × 180 px tall and stays centred; it never scales up, and extra space goes around it. If the card's content area is narrower than 160 px, or too short to fit the illustration together with the header and remaining-time row (e.g. at 4 or 5 rows), the illustration scales down to fit, keeping its aspect ratio. The header and remaining-time row are never clipped.
 
 ## 9. Registration & code structure
 
@@ -122,9 +122,11 @@ Verification: pure logic is covered by Vitest unit tests; layout, themes and the
 - [ ] Unit tests: remaining-time parsing for `s`, `min`, `h`, no unit, and timestamp
 - [ ] Unit tests: `H:MM` formatting, rounding up, and `0:00` for zero / negative / past values
 - [ ] Clear `setConfig` error for a missing `entity` and for non-string `entity` / `remaining_time_entity` / `name`
+- [ ] Unit tests: badge text — the entity's formatted state for *on* / *off*, "⚠️ offline" for `unavailable` / `unknown`
 - [ ] Manual: *on*, *off*, *offline* and each rotating state look as described in §4
-- [ ] Manual: remaining time hidden (not configured), `-:--` (no value or offline), value, and "Entity not available" warning
+- [ ] Manual: remaining time hidden (not configured), `-:--` (no value or offline), value, and "Entity not available" warning; icon only, no "Remaining Time" label
 - [ ] Manual: timestamp remaining time counts down live
+- [ ] Manual: card resizes from 4 to 6+ rows in the sections view; at 4 rows the illustration shrinks and nothing is clipped
 - [ ] Manual: light and dark theme
 - [ ] Manual: drum does not rotate under reduced motion
 - [ ] Manual: tap action works; `tap_action: none` makes the card non-interactive
