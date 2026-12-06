@@ -1,15 +1,19 @@
 {
   "name": "ha-plugin",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Custom cards and themes for Home Assistant",
   "type": "module",
   "main": "dist/ha-plugin.js",
   "license": "MIT",
   "scripts": {
+    "prebuild": "node scripts/gen-boolean-status-icons.mjs",
     "build": "rollup -c",
+    "prewatch": "node scripts/gen-boolean-status-icons.mjs",
     "watch": "rollup -c --watch",
+    "prelint": "node scripts/gen-boolean-status-icons.mjs",
     "lint": "eslint src --ext .ts && npm run lint:styles",
     "format": "prettier --write \"src/**/*.ts\" \"themes/**/*.yaml\"",
+    "pretest": "node scripts/gen-boolean-status-icons.mjs",
     "test": "vitest run",
     "lint:styles": "node scripts/check-style-tokens.mjs"
   },

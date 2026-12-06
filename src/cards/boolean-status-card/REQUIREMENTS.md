@@ -168,7 +168,6 @@ tap_action:
 - Register in `src/index.ts` with `registerCard` (name, description, `preview: true`).
 - Follow the file layout of `src/cards/battery-card/` (`boolean-status-card.ts`, `boolean-status-card-editor.ts`, `logic.ts`, `logic.test.ts`, `styles.ts`, `icons/`, `ui-design/`).
 - Pure logic (state mapping, config validation, icon list) goes in `logic.ts`.
-- Version bump: minor bump to `0.4.0` in both `package.json` and `CARD_VERSION` (they must match; today they are `0.3.1` and `0.3.0`).
 
 ## 10. Acceptance Criteria
 

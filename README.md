@@ -7,6 +7,7 @@ Custom dashboard cards and themes for [Home Assistant](https://www.home-assistan
 | Type  | Name                   | Description                                         |
 | ----- | ---------------------- | --------------------------------------------------- |
 | Card  | `battery-card`         | Battery level with charging / discharging power     |
+| Card  | `boolean-status-card`  | Icon that lights up while an on / off entity is on  |
 | Card  | `washing-machine-card` | Washing machine status, spinning drum, time left    |
 | Theme | `example-theme`        | Light/dark theme with rounded, soft cards           |
 
@@ -88,6 +89,49 @@ Notes:
 - Power is read from two separate sensors (one for charging, one for discharging),
   each in `W`, `kW` or without a unit (treated as `W`). Other units show a warning.
 - `max_power` sets the full half-width of the bar, for both directions.
+
+### boolean-status-card
+
+Shows a single icon for an on / off entity: in full colour while the entity is `on`
+(solid, blinking or vibrating), greyscale at 30% opacity otherwise. No text is shown.
+
+Minimal:
+
+```yaml
+type: custom:boolean-status-card
+entity: binary_sensor.front_door_person
+icon: person
+```
+
+Full:
+
+```yaml
+type: custom:boolean-status-card
+entity: binary_sensor.doorbell_ringing   # binary_sensor or input_boolean
+icon: ringing                            # person | pet | ringing | vehicle
+animation: vibrate                       # optional: solid (default) | blink | vibrate
+tap_action:                              # optional, default more-info
+  action: more-info
+```
+
+Icons:
+
+| Name      | Screen-reader label |
+| --------- | ------------------- |
+| `person`  | Person detected     |
+| `pet`     | Pet detected        |
+| `ringing` | Ringing             |
+| `vehicle` | Vehicle detected    |
+
+Notes:
+
+- `on` is active; `unavailable`, `unknown` or a missing entity show the inactive look
+  plus a warning badge in the top-right corner; any other state is inactive.
+- Animations only run while active, and are turned off when reduced motion is requested.
+- To add an icon, drop an SVG into `src/cards/boolean-status-card/icons/` (prefix its
+  `id`s with a short icon-specific prefix, and give the root `<svg>` an `aria-label`).
+  `npm run build` / `npm test` regenerate the icon list; restart `npm run watch` to pick
+  it up.
 
 ### washing-machine-card
 

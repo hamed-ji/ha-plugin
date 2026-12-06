@@ -15,7 +15,7 @@ module.exports = {
     'plugin:@typescript-eslint/recommended',
     'plugin:lit/recommended',
   ],
-  ignorePatterns: ['dist/', 'node_modules/', '*.config.mjs'],
+  ignorePatterns: ['dist/', 'node_modules/', '*.config.mjs', '*.generated.ts'],
   rules: {
     '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
   },

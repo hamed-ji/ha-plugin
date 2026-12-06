@@ -45,7 +45,10 @@ function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
     if (statSync(path).isDirectory()) return walk(path);
-    return path.endsWith('.ts') && !path.endsWith('.test.ts') ? [path] : [];
+    // Generated icon modules hold SVG markup, which may use neutral shading
+    // (white, black, var(--hap-*, <fallback>)); see the boolean-status-card requirements.
+    const skip = path.endsWith('.test.ts') || path.endsWith('.generated.ts');
+    return path.endsWith('.ts') && !skip ? [path] : [];
   });
 }
 

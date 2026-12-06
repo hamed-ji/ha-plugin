@@ -35,6 +35,15 @@ export interface WashingMachineCardConfig extends LovelaceCardConfig {
   tap_action?: ActionConfig;
 }
 
+export interface BooleanStatusCardConfig extends LovelaceCardConfig {
+  type: string;
+  entity: string;
+  /** Icon name: an SVG file in src/cards/boolean-status-card/icons/ (without `.svg`). */
+  icon: string;
+  animation?: 'solid' | 'blink' | 'vibrate';
+  tap_action?: ActionConfig;
+}
+
 declare global {
   interface Window {
     customCards?: CustomCardInfo[];

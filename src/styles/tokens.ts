@@ -57,6 +57,10 @@ import { css } from 'lit';
  * --hap-duration            | 300ms (state changes)
  * --hap-duration-slow       | 600ms (ambient changes)
  * --hap-easing              | ease
+ * --hap-duration-blink      | 1s (one full blink cycle)
+ * --hap-duration-vibrate    | 1.5s (one vibrate loop: 1s shaking + 0.5s still)
+ * Opacity
+ * --hap-opacity-disabled    | 0.3 (disabled / inactive illustration)
  *
  * Changing a value here changes every card: check each card after editing.
  * Line heights and layout geometry stay in the cards (layout code measures them).
@@ -121,5 +125,10 @@ export const tokens = css`
     --hap-duration: 300ms;
     --hap-duration-slow: 600ms;
     --hap-easing: ease;
+    --hap-duration-blink: 1s;
+    --hap-duration-vibrate: 1.5s;
+
+    /* Opacity */
+    --hap-opacity-disabled: 0.3;
   }
 `;
