@@ -152,7 +152,7 @@ tap_action:
 
 - Provide `boolean-status-card-editor` (same pattern as battery-card):
   - `<ha-form>` renders the entity picker (filtered to `binary_sensor` and `input_boolean`), the animation dropdown (Solid, Blink, Vibrate) and the `tap_action` selector.
-  - The icon picker is rendered separately, because `<ha-form>`'s select cannot show images: an `<ha-select>` whose `<mwc-list-item graphic="icon">` items show a 24px inline thumbnail of the icon, in its active colours, next to its name. It fires the same `config-changed` event as the form.
+  - The icon picker is rendered separately, because `<ha-form>`'s select cannot show images: a grid of buttons (`role="radiogroup"`, one `role="radio"` button per icon) showing a 40px thumbnail of the icon, in its active colours, above its name; the selected icon is outlined in `--hap-primary`. It does not use HA's internal list components (`ha-select` / `mwc-list-item`), which change between HA releases. It fires the same `config-changed` event as the form.
 - The editor only saves keys the user changed.
 - `getStubConfig` picks the first `binary_sensor` (falling back to the first `input_boolean`) and `icon: person`. If neither exists it returns `entity: ''` (like battery-card); the "Add card" preview then shows the `setConfig` error, which is accepted because the editor opens next and asks for the entity.
 

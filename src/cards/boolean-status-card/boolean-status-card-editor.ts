@@ -44,7 +44,9 @@ const LABELS: Record<string, string> = {
 
 /**
  * Editor: <ha-form> for entity, animation and tap action; the icon picker is a
- * separate <ha-select>, because <ha-form>'s select cannot show thumbnails.
+ * grid of our own buttons, because <ha-form>'s select cannot show thumbnails
+ * and HA's internal list components (mwc-list-item etc.) change between
+ * releases, so they cannot be relied on from a custom card.
  */
 @customElement(BOOLEAN_STATUS_CARD_EDITOR_NAME)
 export class BooleanStatusCardEditor extends LitElement implements LovelaceCardEditor {
@@ -58,14 +60,58 @@ export class BooleanStatusCardEditor extends LitElement implements LovelaceCardE
         gap: 16px;
       }
 
-      ha-select {
-        width: 100%;
+      .icon-picker {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .icon-picker-label {
+        color: var(--hap-text-secondary);
+        font-size: var(--hap-font-size-label);
+      }
+
+      .icon-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+        gap: 8px;
+      }
+
+      .icon-option {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 8px;
+        border: 1px solid var(--hap-divider);
+        border-radius: var(--hap-radius-md);
+        background: none;
+        color: var(--hap-text);
+        font: inherit;
+        font-size: var(--hap-font-size-label);
+        cursor: pointer;
+        transition: border-color var(--hap-duration), background var(--hap-duration);
+      }
+
+      .icon-option:hover {
+        background: color-mix(in srgb, var(--hap-primary) 6%, transparent);
+      }
+
+      .icon-option:focus-visible {
+        outline: 2px solid var(--hap-focus-ring);
+        outline-offset: 2px;
+      }
+
+      .icon-option[aria-checked='true'] {
+        border-color: var(--hap-primary);
+        box-shadow: inset 0 0 0 1px var(--hap-primary);
+        background: color-mix(in srgb, var(--hap-primary) 12%, transparent);
       }
 
       .thumb svg {
         display: block;
-        width: 24px;
-        height: 24px;
+        width: 40px;
+        height: 40px;
       }
     `,
   ];
@@ -93,23 +139,26 @@ export class BooleanStatusCardEditor extends LitElement implements LovelaceCardE
           .computeLabel=${this._computeLabel}
           @value-changed=${this._formChanged}
         ></ha-form>
-        <ha-select
-          label="Icon"
-          .value=${this._config.icon ?? ''}
-          fixedMenuPosition
-          naturalMenuWidth
-          @selected=${this._iconSelected}
-          @closed=${(ev: Event) => ev.stopPropagation()}
-        >
-          ${ICON_NAMES.map(
-            (name) => html`
-              <mwc-list-item graphic="icon" .value=${name}>
-                <span slot="graphic" class="thumb">${unsafeSVG(ICONS[name].svg)}</span>
-                ${name}
-              </mwc-list-item>
-            `,
-          )}
-        </ha-select>
+        <div class="icon-picker">
+          <span class="icon-picker-label" id="icon-label">Icon</span>
+          <div class="icon-grid" role="radiogroup" aria-labelledby="icon-label">
+            ${ICON_NAMES.map(
+              (name) => html`
+                <button
+                  type="button"
+                  class="icon-option"
+                  role="radio"
+                  aria-checked=${this._config?.icon === name ? 'true' : 'false'}
+                  title=${ICONS[name].label}
+                  @click=${() => this._iconSelected(name)}
+                >
+                  <span class="thumb" aria-hidden="true">${unsafeSVG(ICONS[name].svg)}</span>
+                  ${name}
+                </button>
+              `,
+            )}
+          </div>
+        </div>
         <ha-form
           .hass=${this.hass}
           .data=${data}
@@ -128,10 +177,8 @@ export class BooleanStatusCardEditor extends LitElement implements LovelaceCardE
     this._save(ev.detail.value);
   }
 
-  private _iconSelected(ev: Event): void {
-    ev.stopPropagation();
-    const icon = (ev.target as HTMLElement & { value?: string }).value;
-    if (!icon || icon === this._config?.icon) {
+  private _iconSelected(icon: string): void {
+    if (icon === this._config?.icon) {
       return;
     }
     this._save({ ...CONFIG_DEFAULTS, ...this._config, icon });
