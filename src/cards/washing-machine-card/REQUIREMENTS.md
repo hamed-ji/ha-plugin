@@ -54,16 +54,18 @@ An `entity` that doesn't exist in `hass.states` does not throw: the card shows a
 
 **Status badge:** uses the shared `.chip` + `.dot` pattern, with `--hap-chip-color` set by card state. The text is the entity's state value as HA displays it (`hass.formatEntityState(stateObj)`, e.g. "Spinning", "Rinse", "On", "Off"), not a fixed On/Off label:
 - *on*: the entity's state value in `--hap-on` (green, see §5)
-- *off*: the entity's state value in `--hap-off` (gray)
+- *off*: the entity's state value in `--hap-off` (gray, the same colour as *idle* in battery-card: `--hap-text-secondary`, see §5)
 - *offline*: the fixed text "⚠️ offline" (English only for now) in `--hap-unavailable`, for both `unavailable` and `unknown`
 
 **Illustration:**
-- Laundry is shown in the drum only when *on*; the drum is empty when *off* or *offline*.
+- Laundry is shown in the drum only when *on*; the drum is empty (no laundry) when *off* or *offline*.
 - The drum rotates when the state is one of `spinning`, `rinsing`, `running`, `detecting`, `on`, `washing`, `wash`, `rinse`, `spin`, `drying` (case-insensitive). One constant speed for all states: 2 s per turn. It does not rotate in any other state, and never under `prefers-reduced-motion: reduce`.
 - When rotation stops, the drum stays at its current angle (animation paused); it does not snap back to its start angle.
 
 **Off / offline (disabled look):**
-- The illustration gets `filter: grayscale(1)` and `opacity: 0.6`, changed with a `var(--hap-duration) var(--hap-easing)` transition (no transition under `prefers-reduced-motion: reduce`). The remaining-time row uses `--hap-text-secondary`.
+- The illustration gets `filter: grayscale(1)`.
+- The drum (door glass group) looks disabled: empty and 60% transparent (`opacity: 0.4`). The machine body is not made transparent.
+- Both changes use a `var(--hap-duration) var(--hap-easing)` transition (no transition under `prefers-reduced-motion: reduce`). The remaining-time row uses `--hap-text-secondary`.
 - The title stays at normal emphasis, and tapping still works (so more-info can be opened).
 
 **Remaining time row:** a `mdi:clock-outline` icon followed by the value in `--hap-font-size-value`. There is no text label; the row has a "Remaining time" `title` tooltip, and the card's `aria-label` includes "Remaining time <value>" so screen readers still announce it.
@@ -82,7 +84,8 @@ An `entity` that doesn't exist in `hass.states` does not throw: the card shows a
 ## 5. Thresholds & Colors
 
 - Use the shared tokens in `src/styles/tokens.ts` (see the `card-style-tokens` skill).
-- *On* is green: change the shared `--hap-on` token to map to `--hap-success` (was `--hap-primary`), and update the header table in `tokens.ts`. No other card uses `--hap-on` yet. *Off* stays `--hap-off` (gray), offline uses `--hap-unavailable`.
+- *On* is green: change the shared `--hap-on` token to map to `--hap-success` (was `--hap-primary`), and update the header table in `tokens.ts`. No other card uses `--hap-on` yet.
+- *Off* is the same gray as battery-card's *idle*: change the shared `--hap-off` token to map to `--hap-text-secondary` (was `--hap-disabled`), and update the header table in `tokens.ts`. No other card uses `--hap-off`. Offline uses `--hap-unavailable`.
 - Card background is the plain `--hap-surface`, like other cards (no gradient as in the mockup).
 - Illustration: an inline SVG drawn only with tokens (body from `--hap-track` / `--hap-surface`, shading with `color-mix()`, gloss with `--hap-highlight`), simpler than the mockup. The drum (door glass with laundry) is its own SVG group so it can rotate.
 
@@ -124,6 +127,8 @@ Verification: pure logic is covered by Vitest unit tests; layout, themes and the
 - [ ] Clear `setConfig` error for a missing `entity` and for non-string `entity` / `remaining_time_entity` / `name`
 - [ ] Unit tests: badge text — the entity's formatted state for *on* / *off*, "⚠️ offline" for `unavailable` / `unknown`
 - [ ] Manual: *on*, *off*, *offline* and each rotating state look as described in §4
+- [ ] Manual: *off* badge is the same gray as battery-card's *idle* (`--hap-text-secondary`)
+- [ ] Manual: *off* / *offline* drum is empty and 60% transparent (`opacity: 0.4`); the body is grayscale but not transparent
 - [ ] Manual: remaining time hidden (not configured), `-:--` (no value or offline), value, and "Entity not available" warning; icon only, no "Remaining Time" label
 - [ ] Manual: timestamp remaining time counts down live
 - [ ] Manual: card resizes from 4 to 6+ rows in the sections view; at 4 rows the illustration shrinks and nothing is clipped

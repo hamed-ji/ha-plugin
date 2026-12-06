@@ -33,7 +33,7 @@ import { css } from 'lit';
  * --hap-flow-in             | success: energy/flow into the device (charging, import)
  * --hap-flow-out            | error: energy/flow out of the device (discharging, export)
  * --hap-flow-idle           | text-secondary
- * --hap-on / --hap-off      | success / disabled
+ * --hap-on / --hap-off      | success / text-secondary
  * --hap-unavailable         | disabled
  * Illustration accents (decoration only, never for states)
  * --hap-decor-1             | --blue-color (#2196f3)
@@ -89,7 +89,7 @@ export const tokens = css`
     --hap-flow-out: var(--hap-error);
     --hap-flow-idle: var(--hap-text-secondary);
     --hap-on: var(--hap-success);
-    --hap-off: var(--hap-disabled);
+    --hap-off: var(--hap-text-secondary);
     --hap-unavailable: var(--hap-disabled);
 
     /* Illustration accents */

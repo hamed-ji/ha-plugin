@@ -73,14 +73,16 @@ export const washingMachineCardStyles = css`
     display: flex;
     align-items: center;
     justify-content: center;
-    transition:
-      filter var(--hap-duration) var(--hap-easing),
-      opacity var(--hap-duration) var(--hap-easing);
+    transition: filter var(--hap-duration) var(--hap-easing);
   }
 
+  /* Off / offline: grayscale machine; the (empty) drum is 60% transparent. */
   .illustration.disabled {
     filter: grayscale(1);
-    opacity: 0.6;
+  }
+
+  .illustration.disabled .drum {
+    opacity: 0.4;
   }
 
   /* Never scales up; scales down (keeping its aspect ratio) below 160px. */
@@ -347,6 +349,7 @@ export const washingMachineCardStyles = css`
     transform-origin: 80px 99px;
     animation: wm-spin 2s linear infinite;
     animation-play-state: paused;
+    transition: opacity var(--hap-duration) var(--hap-easing);
   }
 
   .drum.rotating {
@@ -399,6 +402,7 @@ export const washingMachineCardStyles = css`
     }
     .drum {
       animation: none;
+      transition: none;
     }
   }
 `;
