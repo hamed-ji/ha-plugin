@@ -1,6 +1,6 @@
 {
   "name": "ha-plugin",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Custom cards and themes for Home Assistant",
   "type": "module",
   "main": "dist/ha-plugin.js",
