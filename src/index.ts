@@ -2,6 +2,7 @@ import {
   BATTERY_CARD_NAME,
   BOOLEAN_STATUS_CARD_NAME,
   CARD_VERSION,
+  TV_CARD_NAME,
   WASHING_MACHINE_CARD_NAME,
 } from './const';
 import { registerCard } from './utils/helpers';
@@ -9,6 +10,7 @@ import { registerCard } from './utils/helpers';
 // Import every card here so it ends up in the bundle.
 import './cards/battery-card/battery-card';
 import './cards/boolean-status-card/boolean-status-card';
+import './cards/tv-card/tv-card';
 import './cards/washing-machine-card/washing-machine-card';
 
 console.info(
@@ -37,5 +39,13 @@ registerCard({
   name: 'Boolean Status Card',
   description:
     'Shows an icon in full colour (optionally blinking or vibrating) while an on / off entity is on.',
+  preview: true,
+});
+
+registerCard({
+  type: TV_CARD_NAME,
+  name: 'TV Card',
+  description:
+    'Controls a TV: power, a drawn TV whose screen shows what is playing, and volume buttons.',
   preview: true,
 });

@@ -44,6 +44,15 @@ export interface BooleanStatusCardConfig extends LovelaceCardConfig {
   tap_action?: ActionConfig;
 }
 
+export interface TvCardConfig extends LovelaceCardConfig {
+  type: string;
+  entity: string;
+  name?: string;
+  show_media?: boolean;
+  show_volume?: boolean;
+  tap_action?: ActionConfig;
+}
+
 declare global {
   interface Window {
     customCards?: CustomCardInfo[];

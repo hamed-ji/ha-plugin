@@ -39,6 +39,13 @@ import { css } from 'lit';
  * --hap-decor-1             | --blue-color (#2196f3)
  * --hap-decor-2             | --red-color (#f44336)
  * --hap-decor-3             | --amber-color (#ffc107)
+ * Device illustrations (fixed: the same in light and dark themes, a TV is always dark)
+ * --hap-device-bezel        | #2a2d31 (outer bezel and chin)
+ * --hap-device-rim          | #5a5f66 (inner rim around the screen)
+ * --hap-device-screen-off   | #1c2126 (screen when switched off)
+ * --hap-device-shadow       | soft drop shadow under a floating device
+ * --hap-device-scrim        | bottom gradient, transparent → 70% black (text on artwork)
+ * --hap-device-screen-text  | #ffffff (text and icons on a device screen)
  * Effects
  * --hap-shadow-inset        | sunken track/well shadow
  * --hap-highlight           | translucent white for gloss/sheen
@@ -100,6 +107,14 @@ export const tokens = css`
     --hap-decor-1: var(--blue-color, #2196f3);
     --hap-decor-2: var(--red-color, #f44336);
     --hap-decor-3: var(--amber-color, #ffc107);
+
+    /* Device illustrations (fixed, not theme-mapped) */
+    --hap-device-bezel: #2a2d31;
+    --hap-device-rim: #5a5f66;
+    --hap-device-screen-off: #1c2126;
+    --hap-device-shadow: 0 18px 16px -12px rgba(0, 0, 0, 0.25);
+    --hap-device-scrim: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    --hap-device-screen-text: #ffffff;
 
     /* Effects */
     --hap-shadow-inset: inset 0 1px 3px rgba(0, 0, 0, 0.25);

@@ -8,6 +8,7 @@ Custom dashboard cards and themes for [Home Assistant](https://www.home-assistan
 | ----- | ---------------------- | --------------------------------------------------- |
 | Card  | `battery-card`         | Battery level with charging / discharging power     |
 | Card  | `boolean-status-card`  | Icon that lights up while an on / off entity is on  |
+| Card  | `tv-card`              | TV power, what's playing on a drawn TV, volume      |
 | Card  | `washing-machine-card` | Washing machine status, spinning drum, time left    |
 | Theme | `example-theme`        | Light/dark theme with rounded, soft cards           |
 
@@ -132,6 +133,41 @@ Notes:
   `id`s with a short icon-specific prefix, and give the root `<svg>` an `aria-label`).
   `npm run build` / `npm test` regenerate the icon list; restart `npm run watch` to pick
   it up.
+
+### tv-card
+
+Controls a TV (`media_player`): name, a state badge, a power button, a drawn TV whose
+screen shows what is playing (artwork, title, artist / app, progress), and volume
+down / up and mute buttons.
+
+Requires Home Assistant **2024.11** or newer.
+
+Minimal:
+
+```yaml
+type: custom:tv-card
+entity: media_player.living_room_tv
+```
+
+Full:
+
+```yaml
+type: custom:tv-card
+entity: media_player.living_room_tv
+name: Living Room TV     # optional, defaults to the entity's friendly name
+show_media: true         # optional, artwork / title / progress on the screen
+show_volume: true        # optional, volume row
+tap_action:              # optional, default more-info
+  action: more-info
+```
+
+Notes:
+
+- `off` / `standby` show a dark screen; `unavailable` / `unknown` show the TV as
+  offline; any other state as on.
+- Each button only appears when the TV supports it (`supported_features`). The power
+  button stays usable while offline if the TV supports turning on (e.g. Wake-on-LAN).
+- Hold volume down / up to repeat. Playback controls are not part of this card.
 
 ### washing-machine-card
 
